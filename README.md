@@ -1,26 +1,25 @@
-# menu-cms
+# Menu CMS
 
-Sistema web de gestão de cardápio, mesas/áreas, categorias, produtos e comandas/pedidos para restaurantes e estabelecimentos gastronômicos, integrado a uma API REST em NestJS.
+Sistema web para gerenciamento de cardápio (categorias, produtos, mesas/spots, comandas e pedidos) integrado a uma API REST, com filtragem sincronizada via query string na URL (`?categoryId=...`), gerenciamento de estado assíncrono com TanStack Query e layout responsivo.
 
 ## Funcionalidades
 
-- **Mesas / Áreas (`Spots`):** cadastro, edição, exclusão com confirmação, listagem e estados de carregamento, erro e vazio.
-- **Categorias (`Categories`):** criação, edição, exclusão, status ativo/inativo, ícones e organização do cardápio.
-- **Produtos (`Products`):** cadastro, edição, exclusão com confirmação, filtro por categoria, formatação de preços e fallback de imagem.
-- **Comandas e Pedidos (`Guest Checks` / `Orders`):** visualização de mesas/comandas, criação de pedidos via modal e atualização do fluxo de status (`NEW` → `DELIVERY`).
+- **CRUD de categorias, produtos e mesas (spots):** cadastro, edição, exclusão e visualização integrados à API, com imagem de fallback e feedback visual de carregamento, sucesso e erro.
+- **Filtragem por categoria na URL:** sincronização entre navegação, filtro e listagem de produtos via `?categoryId=...` com `useSearchParams`.
+- **Comandas e pedidos:** visualização de comandas em aberto, consulta de pedidos e itens, e atualização persistente de status pela API.
+- **Layout responsivo:** cards, navegação e formulários adaptados para diferentes resoluções sem corte de botões ou estouro de texto.
 
-## Tecnologias e bibliotecas
+## Tecnologias utilizadas
 
-- **React** + **TypeScript**
-- **Vite**
-- **Tailwind CSS**
-- **TanStack Query** (`@tanstack/react-query`) para cache, sincronização e mutações com a API
-- **Axios** para requisições HTTP
-- **Outras dependências instaladas:** *(liste aqui pacotes adicionais do seu `package.json`, como ícones ou roteamento, se aplicável)*
+- React + TypeScript + Vite
+- TanStack Query (`useQuery`, `useMutation`, `invalidateQueries`)
+- Axios (instância única configurada com `VITE_API_URL`)
+- React Router (`useSearchParams`)
+- Tailwind CSS e componentes de UI (`shadcn/ui`)
 
-## Variáveis de ambiente
+## Configuração do ambiente
 
-Crie um arquivo `.env` na raiz do projeto a partir do `.env.example`:
+1. Instale as dependências:
 
-```bash
-cp .env.example .env
+   ```bash
+   npm install
